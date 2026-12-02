@@ -70,7 +70,7 @@ def outside_path(state):
 SCENES = {
     "start": path_choice,
     "path_a": path_A,
-    "laundry_room": laundry_room
+    "laundry_room": laundry_room,
     "infirmary": infirmary_path,
     "outside": Outside_path,
 }
