@@ -1,3 +1,11 @@
+def main():
+    start_story()
+    inventory = []
+    path_choice(inventory)
+
+if __name__== "__main__":
+    main()
+
 from inventory import add_item, remove_item, show_inventory
 
 def start_story():
@@ -11,6 +19,8 @@ def path_choice(inventory):
         choice=input("Please enter either A, B, or C\n").strip().upper()
     if choice == "A":
         path_A(inventory)
+        path_B_print("Coming soon")
+        path_C_print("Coming soon")
 
 
 def path_A(inventory):
@@ -40,12 +50,13 @@ def laundry_room(inventory):
     if laundry_room_choice == "laundry room":
         print("As you place the timer down, Sarah accidentally hits a washer and it makes a loud buzzing noise.\nThe horde storms the room and eats Sarah alive!")
 
-def infirmary_path():
+def infirmary_path(inventory):
     print("You run into the infirmary and find bandages and vaporub.\nYou also see a big sign pointing you in the direction of the Lab! You run down the corridor but the entrance is locked with a puzzle...")
     #Someone needs to write a puzzle here for the user to get into the lab
-    print("You made it inside the lab and find Dr.Kim! He informs you that there is only one vial left of the anecdote. He hands it to you.\n 'Anecdote stashed in inventory'")
+    print("You made it inside the lab and find Dr.Kim! He informs you that there is only one vial left of the anecdote. He hands it to you.\n 'Anecdote add_item(inventory, "Antidote")
     
-def Outside_path():
+def Outside_path(inventory):
     print("You place the timer outside and you quickly hide under a flipped over laundry basket\nYou hear zombies scurry past you for a while, but finally, the coast seems to be clear.")
     print("You and Sarah slowly open the Lab door and luckily there are no zombies.\nYou walk down the corridor and open the Lab door to find... Dr.Kim!\n")
     print("Dr.Kim informs you guys that only one anecdote is left, and you will have to choose between the two of you...\nWithout hesitation you pull out a hidden shank and kill Sarah. You take the anecdote for yourself and live happily ever after!")
+    
