@@ -6,4 +6,4 @@ def start_story():
 def path_choice():    
     choice=input("A).Look for your own way out!\n\nB).Call out to your cellmate for help!\n\nC).Go to the security room to gather weapons and supplies!\nWhich option do you choose? (Enter A, B, or C): \n").strip().upper()
     while choice not in ("A", "B", "C"):
-        choice=input("Please enter either A, B, or C\n")
+        choice=input("Please enter either A, B, or C\n").strip().upper()
