@@ -37,8 +37,15 @@ def laundry_room(inventory):
     add_item(inventory, "Timer")
 
     laundry_room_choice=input("You have the choice of setting off the timer in the laundry room, or setting it off outside.\nWhat do you choose (Laundry room or Outside)?: ").strip().lower()
+    while laundry_room_choice == "inventory":
+        show_inventory(inventory)
+        laundry_room_choice=input("You have the choice of setting off the timer in the laundry room, or setting it off outside.\nWhat do you choose (Laundry room or Outside)?: ").strip().lower()
     if laundry_room_choice == "laundry room":
+        remove_item(inventory, "Timer")
         print("As you place the timer down, Sarah accidentally hits a washer and it makes a loud buzzing noise.\nThe horde storms the room and eats Sarah alive!")
+    elif laundry_room_choice == "outside":
+        print("Test")
+
 
 def infirmary_path():
     print("You run into the infirmary and find bandages and vaporub.\nYou also see a big sign pointing you in the direction of the Lab! You run down the corridor but the entrance is locked with a puzzle...")
