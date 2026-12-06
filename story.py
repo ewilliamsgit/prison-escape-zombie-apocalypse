@@ -57,15 +57,27 @@ def laundry_room(state):
     if laundry_room_choice == "laundry room":
         remove_item(state.inventory, "Timer")
         print("As you place the timer down, Sarah accidentally hits a washer and it makes a loud buzzing noise.\nThe horde storms the room and eats Sarah alive!")
+        infirmary_path(state)
     else:
         outside_path(state)
 def infirmary_path(state):
     state.scene = "infirmary"
     save_game(state)
     print("You run into the infirmary and find bandages and vaporub.\nYou also see a big sign pointing you in the direction of the Lab! You run down the corridor but the entrance is locked with a puzzle...")
-    #Someone needs to write a puzzle here for the user to get into the lab
+    add_item(state.inventory, "Bandages")
+    add_item(state.inventory, "VapoRub")
+    print("The keypad asks for the supply cound in the order of the number of masks, gloves, and bandages...")
+    print("A supply sheet shows a count of the following items \nBandages:9\nGloves:15\nMasks:190")
+    
+    code = input("Enter the three digit code: ").strip()
+    while code != 190159:
+        code = input("Combination failed! Please check your code again: ").strip()
+    print("The code worked! You solved the puzzle!")
     print("You made it inside the lab and find Dr.Kim! He informs you that there is only one vial left of the antidote. He hands it to you.\n") 
     add_item(state.inventory,"Antidote")
+    print("Dr.Kim congratulates you on making it to the lab!")
+    print("Ending: First Dose")
+    print("THE END")
     
 def outside_path(state):
     print("You place the timer outside and you quickly hide under a flipped over laundry basket\nYou hear zombies scurry past you for a while, but finally, the coast seems to be clear.")
