@@ -1,4 +1,4 @@
-inventory=[]
-from story import start_story, path_choice
-start_story()
-path_choice(inventory)
+from story import main
+
+if __name__ == "__main__":
+    main()

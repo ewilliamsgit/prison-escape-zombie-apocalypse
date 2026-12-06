@@ -55,7 +55,7 @@ def laundry_room(state):
     while laundry_room_choice not in ("laundry room", "outside"):
         laundry_room_choice=input("Please enter either laundry room or outside: ").strip().lower()  
     if laundry_room_choice == "laundry room":
-        remove_item(inventory, "Timer")
+        remove_item(state.inventory, "Timer")
         print("As you place the timer down, Sarah accidentally hits a washer and it makes a loud buzzing noise.\nThe horde storms the room and eats Sarah alive!")
     else:
         outside_path(state)
