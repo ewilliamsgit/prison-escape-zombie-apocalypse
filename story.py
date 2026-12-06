@@ -8,7 +8,7 @@
 
 from inventory import add_item, remove_item, show_inventory
 from SaveSystem import GameState, save_game, load_game
-from path_b import path_b  #importing path_b function from path_b.py 
+from path_b import path_b, vents, sewers 
 
 def start_story():
     print("You've just woken up in an open jail cell...\nThe alarms are blaring and you hear scratching outside your walls...\n")
@@ -81,9 +81,11 @@ SCENES = {
     "infirmary": infirmary_path,
     "outside": outside_path,
     "path_b": path_b,
+    "path_b_vents": vents,
+    "path_b_sewers": sewers,
 }
 def main():
-    state = load_game()    # state = load_game() is currently on 'None' for testing paths (turned off temporarily for testing.)
+    state = load_game()   # state = load_game() is currently on 'None' for testing paths (turned off temporarily for testing.)
     if state is 'None':
         start_story()
         state = GameState()
