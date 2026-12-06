@@ -70,7 +70,7 @@ def infirmary_path(state):
     print("A supply sheet shows a count of the following items \nBandages:9\nGloves:15\nMasks:190")
     
     code = input("Enter the three digit code: ").strip()
-    while code != 190159:
+    while code != "190159":
         code = input("Combination failed! Please check your code again: ")
     print("The code worked! You solved the puzzle!")
     print("You made it inside the lab and find Dr.Kim! He informs you that there is only one vial left of the antidote. He hands it to you.\n") 
