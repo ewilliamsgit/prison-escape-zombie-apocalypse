@@ -1,13 +1,13 @@
-def main():
-    start_story()
-    inventory = []
-    path_choice(inventory)
+#def main():
+    #start_story()
+    #inventory = []
+    #path_choice(inventory)
 
-if __name__== "__main__":
-    main()
+#if __name__== "__main__":
+    #main()
 
 from inventory import add_item, remove_item, show_inventory
-from SaveSystem import GameState. save_game, load_game
+from SaveSystem import GameState, save_game, load_game
 
 def start_story():
     print("You've just woken up in an open jail cell...\nThe alarms are blaring and you hear scratching outside your walls...\n")
@@ -20,8 +20,10 @@ def path_choice(state):
         choice=input("Please enter either A, B, or C\n").strip().upper()
     if choice == "A":
         path_A(state)
-        path_B_print("Coming soon")
-        path_C_print("Coming soon")
+    elif choice == "B":
+        print("Path B is coming soon!")
+    else:
+        print("Path C is coming soon")
 
 
 def path_A(state):
@@ -48,17 +50,21 @@ def laundry_room(state):
     print("'Or we could set the timer off here in the laundry room and run into the infirmary, where there's also a path to the lab that and zombies near it might drift towards the timer in here...\n What do you think we should do?'\n")
     print("Sarah hands you the timer...")
     add_item(state.inventory, "Timer")
-
+    print()
     laundry_room_choice=input("You have the choice of setting off the timer in the laundry room, or setting it off outside.\nWhat do you choose (Laundry room or Outside)?: ").strip().lower()
+    while laundry_room_choice not in ("laundry room", "outside"):
+        laundry_room_choice=input("Please enter either laundry room or outside: ").strip().lower()  
     if laundry_room_choice == "laundry room":
         print("As you place the timer down, Sarah accidentally hits a washer and it makes a loud buzzing noise.\nThe horde storms the room and eats Sarah alive!")
-
+    else:
+        outside_path(state)
 def infirmary_path(state):
     state.scene = "infirmary"
     save_game(state)
     print("You run into the infirmary and find bandages and vaporub.\nYou also see a big sign pointing you in the direction of the Lab! You run down the corridor but the entrance is locked with a puzzle...")
     #Someone needs to write a puzzle here for the user to get into the lab
-    print("You made it inside the lab and find Dr.Kim! He informs you that there is only one vial left of the antidote. He hands it to you.\n 'Antidote add_item(inventory, "Antidote")
+    print("You made it inside the lab and find Dr.Kim! He informs you that there is only one vial left of the antidote. He hands it to you.\n") 
+    add_item(state.inventory,"Antidote")
     
 def outside_path(state):
     print("You place the timer outside and you quickly hide under a flipped over laundry basket\nYou hear zombies scurry past you for a while, but finally, the coast seems to be clear.")
@@ -72,10 +78,10 @@ SCENES = {
     "path_a": path_A,
     "laundry_room": laundry_room,
     "infirmary": infirmary_path,
-    "outside": Outside_path,
+    "outside": outside_path,
 }
 def main():
-    state = load_game()
+    state = load_game()     # state = load_game() is currently on 'None' for testing paths (turned off temporarily for testing.)
     if state is None:
         start_story()
         state = GameState()
@@ -83,4 +89,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    
