@@ -38,6 +38,8 @@ class GameState:
     #default_factory=list makes a separate emtpy list for each player
     inventory: list = field(default_factory=list)
 
+    # Tracks whether Guard NPC from part C is alive
+    guard_alive: bool = True
 
 # ------------------------------ SAVE / LOAD ------------------------------
 
