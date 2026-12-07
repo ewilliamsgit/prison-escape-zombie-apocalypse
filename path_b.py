@@ -1,5 +1,5 @@
 """Path B --> Callout to escape with cellmate (George)"""
-from inventory import add_item
+from inventory import add_item, remove_item, show_inventory
 from SaveSystem import save_game
 
 
@@ -15,7 +15,7 @@ def path_b(state):
 
 
     # Choice 1 (vents or sewers)
-    path_b_choice=input("Will you crawl through the vents or scavenger through the sewers? (vents or sewers): ").strip().lower()
+    path_b_choice=input("Will you crawl through the vents or scavenge through the sewers? (vents or sewers): ").strip().lower()
     print()
     while path_b_choice not in ("vents", "sewers"):
         path_b_choice=input("Invalid option, please select vents or sewers: ").strip().lower()
@@ -24,6 +24,15 @@ def path_b(state):
     elif path_b_choice == "sewers":
         sewers(state)
 
+def rooftop(state): 
+    state.scene = "path_b_rooftop"
+    save_game(state)
+    print("You burst the rooftop door open, in hopes to spot a helicopter...\n\n")
+
+def emergency_exit(state):
+    state.scene = "path_b_emergency_exit"
+    save_game(state)
+    print("You sprint to the left towards the emergency exit and see a bus parked around 20 yards away.\n\n")
 
 def vents(state):
     state.scene = "path_b_vents"
@@ -49,18 +58,96 @@ def vents(state):
 
     if code == "142460":
         print("\nDing! Ding! The gate whirs open.\n\n")
+        print("You continue to crawl the vents... About 5 minutes in the flashlight dies.\n\n")
+        print("'WHY WOULD YOU GIVE ME A NEARLY DEAD FLASHLIGHT!!?', you say in a frustrating manner.\n\n")
+        remove_item(state.inventory, "Flashlight")
+        show_inventory(state.inventory)
 
+        print("\nWhile navigating through the dark vents, you drop down at the nearest vent and George follows.\n\n")
+        print("You land in a dimly lit area with a flickering emergency light above.\n\n")
+        print("You estimate about a minute before the next wave of zombies come rushing.\n\n")
+        print("To your left, you see an emergency exit...The coast is currently clear... at least right now.\n\n")
+        print("On the right, stairs lead to the rooftop, where you hear a helicopter overhead!\n\n")
+
+        direction = input("Do you sprint towards emergency exit on the left, or go right towards the roof? (left or right): ").strip().lower()
+        while direction not in ("left", "right"):
+            direction = input("Invalid choice, please choose left or right: ").strip().lower()
+        if direction == "left":
+            emergency_exit(state)
+        elif direction == "right":
+            rooftop(state)
     else:
         print("The lock jams and your combination no longer takes your inputs.\n\n")
         print("'YOU IDIOT, LOOK WHAT YOU'VE DONE!!', George yells.\n\nA creature comes crawling towards you both...\n")
         print("GAME OVER. Whomp Whomp...\n")
+        
+#Rooftop introduction
+def rooftop(state):
+    state.scene = "path_b_rooftop"
+    save_game(state)
 
+    print("\nYou climb up the staircase with George following you.\n\n")
+    print("You bust the door open towards the rooftop.\n\n")
+    print("'This is Officer Jimmy! I'm going to drop this rope and you both grab onto it ok!?', he yells.\n\n")
+    print("LOOK BEHIND YOU! Zombies come rushing out the door.\n\n")
+    print("You must act fast, NOW! Time is running out...\n\n")
+    print("There is only enough time for one of you to leap and make it on the rope...\n\n")
+
+#Sacrifice option
+
+    sacrifice=input("Who will you sacrifice? (me or George): ").strip().lower()
+    while sacrifice not in ("me","george"):
+        sacrifice = input("Not a valid name, please type me or george: ").strip().lower()
+
+#Sacrifice result
+    if sacrifice == "me":
+        print("\nYou tell yourself that George deserves to make it out alive more than you...\n\n")
+        print("GEORGE GO!! You run towards the opposite direction to buy George time...\n\n")
+        print("As the horde pins your arm and eats you alive, you notice George trying to pry them off..\n\n")
+        print("The horde ends up taking George too. What a guy...\n\n")
+        print("GAME OVER\n")
+
+    elif sacrifice == "george":
+        print("\nOW! ARE YOU PSYCHO!!?, George yelps as you push him towards the horde.\n\n")
+        print("You're sprinting towards the helicopter...can you really make that jump?\n\n")
+        print("You leap...YOU BARELY HANG ON BY A THREAD!\n\n")
+        print("As you secure your spot in the helicopter, you see George being eaten up.\n\n")
+        print("Your gut wrenches at the sight as you're flown to safety.\n")
+        print("ENDING REACHED\n")
+
+
+
+
+
+def emergency_exit(state):
+    state.scene = "path_b_emergency_exit"
+    save_game(state)
+
+#Running to the parked bus
+    print("\nYou rush to the left and truck through the emergency exit doors!! Adrenaline really is a killer...\n\n")
+    print("LOOK! ABOUT 20 YARDS YONDER, I SEE A BUS!!, George jumps with joy...\n\n")
+    print("As you and George gather your breaths, you realize the bus is locked...\n\n")
+    print("'THERE AREN'T ANY KEYS MAN!! WHAT DO WE DO!??, you ask as you pace around frantically...\n\n")
+    print("'Looks like we're going to hotwire this bad boy', George says and smirks.\n\n")
+
+#Puzzle to unlock bus
+    print("You pry the bus hood open and see a stickynote and 3 wires...\n\n")
+    print("'This was the best thing I could find...Only someone who can solve this deserves leaving this place..\n\n")
+    print("The sticky note reads...\n\n")
+    print("First, the color of the sky.\n\n")
+    print("Next, the color of a school bus.\n\n")
+    print("Lastly, 'Where do bad guys end up?(4 letters)\n\n")
+
+
+    
+        
 
 def sewers(state):
     state.scene = "path_b_sewers"
     save_game(state)
 
     print("You manage to slip through the manhole and a funky smell fills your nostrils.\n\nYuck, you're really in a sewer tunnel right now.\n\nYou flip your flashlight on.")
+    print("More coming soon....")
     
 
     #add main ones to story.py later and call it in main.py
