@@ -4,6 +4,8 @@ from SaveSystem import save_game
 
 
 def path_b(state):
+    """George hands Flashlight to you. Choice of vents or sewers"""
+
     state.scene = "path_b"
     save_game(state)
 
@@ -13,8 +15,6 @@ def path_b(state):
     print("\nGeorge offers to take a vent by the top bunk to your left or squeeze through the manhole beneath you.")
     print()
 
-
-    # Choice 1 (vents or sewers)
     path_b_choice=input("Will you crawl through the vents or scavenge through the sewers? (vents or sewers): ").strip().lower()
     print()
     while path_b_choice not in ("vents", "sewers"):
@@ -24,13 +24,10 @@ def path_b(state):
     elif path_b_choice == "sewers":
         sewers(state)
 
-def rooftop(state): 
-    state.scene = "path_b_rooftop"
-    save_game(state)
-    print("You burst the rooftop door open, in hopes to spot a helicopter...\n\n")
-
 
 def vents(state):
+    """Combination puzzle (6-digit; 3 attempts. Flashlight dies. Choice: 'left' or 'right'"""
+
     state.scene = "path_b_vents"
     save_game(state)
 
@@ -79,6 +76,8 @@ def vents(state):
         
 #Rooftop introduction
 def rooftop(state):
+    """Helicopter arrives to roof, zombie horde chasing both characters. Sacrifice yourself or George"""
+
     state.scene = "path_b_rooftop"
     save_game(state)
 
@@ -116,8 +115,9 @@ def rooftop(state):
 
 
 
-
 def emergency_exit(state):
+    """Hotwire bus puzzle (3 tries). Succes leads to crowbar fight and escape. Fail leads to death"""
+
     state.scene = "path_b_emergency_exit"
     save_game(state)
 
@@ -141,6 +141,7 @@ def emergency_exit(state):
     wires = input("Type the order of wires with no spaces (ex. bluepurplegray): ").strip().lower()
     tries = 1
 
+# != is used for checking digits
     while wires != "redwhiteblue" and tries < 3:
         wires = input("You manage to make spark, but the bus wont start. Try again.\n ").strip().lower()
         tries += 1 
@@ -163,7 +164,6 @@ def emergency_exit(state):
         print("Your new home...For who knows how long. Better than being dead right??\n\n")
         print("THE END?...")
 
-#3 failed attempts = death
     else:
         print("\nThe wires fuzz and shocks your hand..\n")
         print("The loud noise from your shriek causes a horde of zombies to rush out the emergency door.\n")
@@ -175,13 +175,93 @@ def emergency_exit(state):
         
 
 def sewers(state):
+    """Meeting Officer Daniel who leads you if you trade flashlight for map"""
+
     state.scene = "path_b_sewers"
     save_game(state)
 
     print("You manage to slip through the manhole and a funky smell fills your nostrils.\n\nYuck, you're really in a sewer tunnel right now.\n\nYou flip your flashlight on.")
-    print("More coming soon....")
-    
+    print("You hear heavy breathing from a maintenance area up ahead..\n")
+    print("Another man pacing up and down the sewer tunnel walls...one sleeve up and the other down.\n\n")
+    print("'Relax, relax....I'm Officer Daniel. I'm not one of those creatures...'\n\n")
 
-    #add main ones to story.py later and call it in main.py
-    #will adjust the text spacing later (time consuming)
+    print("'I've been down here for 3 weeks now...I've managed to make a full-fledged map but its dark down here..'\n\n")
+    print("'I'll give you this map, but I'll need that light you got there, I'll even help you out..'\n\n")
+
+#Choice: Will you trade or keep the flashlight?
+
+def tunnel_daniel(state):
+    """Officer Daniel leads the way, but turns into a zombie. Fight back or use George as shield"""
+
+    state.scene = "path_b_tunnel_daniel"
+    save_game(state)
+
+    choice_trade = input("Will you trade Officer Daniel your flashlight for the map? (trade or deny): ").strip().lower()
+    while choice_trade not in ("trade","deny"):
+       choice_trade = input("Not a valid option, please select 'trade' or 'deny': ").strip().lower()
+
+
+    if choice_trade == "trade":
+        print("'Fine...don't waste the battery', you say.\n")
+        print("He catches it with his left hand, his other hand pressed tightly to his chest...how odd.\n\n")
+        remove_item(state.inventory, "Flashlight")
+        add_item(state.inventory, "Map")
+        show_inventory(state.inventory)
+
+
+        print("\n'Stay right behind me, I move pretty quick', Officer Daniel warns you\n")
+        print("'In a couple meters, we turn left and then we'll have a couple more turns...the Officer continues'\n\n")
+        tunnel_daniel(state)
+
+        print("\nAs you go deeper into the tunnels, Officer Daniel keeps coughing and taking breaks...\n")
+        print("You and George glance at eachother and whisper, 'Something is wrong with this guy...'\n")
+
+        #Flashlight dies
+        print("'Oh my god...no, not right now...THIS CANT BE HAPPENING!' Officer Daniel panics\n\n")
+        print("He drops the flashlight and pulls his right sleeve up, scratching it frantically...\n\n")
+        print("The breaths turn into hisses..His head jerks rapidly as he directs his gaze at you...\n\n")
+        print("OFFICER DANIEL STARTS CHARGING AT YOU BOTH!!\n")
+
+#Decision: Will you block with George or put a fight?
+        choice_daniel = input("Will you use George as a shield, or fight back? (fight or shield): ").strip().lower()
+        while choice_daniel not in ("fight","shield"):
+            choice_daniel = input("Not a valid answer, please choose 'fight' or 'shield: ").strip().lower()
+
+
+        if choice_daniel == "fight":
+            print("You throw a left hook, but Officer Daniel weaves it, and sinks his teeth into your thigh.\n\n")
+            print("YOWCHH! You yell in agony..\n\n")
+            print("You bash his head with hammer fists to knock him unconscious, but its too late..you'll turn soon.\n\n")
+            print("As your vision blurs, your skin turns pale and you start to lose muscle control..\n\n")
+            print("You turn into one of them..still wondering if George would make it out.\n")
+            print("So much for being a hero...GAME OVER\n")
+
+
+
+        elif choice_daniel == "shield":
+            print("\nYou grab George's wrist and hold him in front of you as Officer Daniel paces at you both..\n\n")
+            print("'I-I-I'm sorry m-man...I j-just met you and I have to see my family..', you say apologetically")
+            print("'WHAT ARE YOU DOING MAN!', George yelps as Officer Daniel pounces on him.\n\n")
+            print("You make a run for it, leaving the flashlight behind, map still in your hand..\n\n")
+            print("After about 30 minutes of running, you reach a storm drain and climb out...\n\n")
+            print("The air, chilly, but the smell of funk gone and still clamping onto Officer Daniel's map.\n\n")
+
+            show_inventory(state.inventory)
+            print("\nYou're long from safe, but you've made it this far... The end?\n")
+            
+
+
+    elif choice_trade == "deny":
+        print("\n'Fine, that's really stupid if you ask me', Officer Daniel scoffs.\n")
+        print("Officer Daniel starts to jog the opposite way...\n")
+        print("You and George stay stationary, confused by the childish act...\n")
+        print("Both of you guys try to find any source of an exit until the battery dies 15 minutes later..\n\n")
+        print("Approaching you both from behind, sounds of water splashing and hands that tug you down...\n\n")
+        print("GAME OVER...Should have traded taken that map..")
+
+
+
+
+
+    
 
