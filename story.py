@@ -8,6 +8,7 @@
 
 from inventory import add_item, remove_item, show_inventory
 from SaveSystem import GameState, save_game, load_game
+from path_b import path_b, vents, sewers, emergency_exit, rooftop
 
 def start_story():
     print("You've just woken up in an open jail cell...\nThe alarms are blaring and you hear scratching outside your walls...\n")
@@ -21,7 +22,7 @@ def path_choice(state):
     if choice == "A":
         path_A(state)
     elif choice == "B":
-        print("Path B is coming soon!")
+        path_b(state)    #changed from 'Path B is coming soon' to the state
     else:
         print("Path C is coming soon")
 
@@ -107,10 +108,17 @@ SCENES = {
     "laundry_room": laundry_room,
     "infirmary": infirmary_path,
     "outside": outside_path,
+    "path_b": path_b,
+    "path_b_vents": vents,
+    "path_b_sewers": sewers,
+    "path_b_emergency_exit":emergency_exit,
+    "path_b_rooftop": rooftop,
+
+
 }
 def main():
-    state = load_game()     # state = load_game() is currently on 'None' for testing paths (turned off temporarily for testing.)
-    if state is None:
+    state = load_game()   # state = load_game() is currently on 'None' for testing paths (turned off temporarily for testing.)
+    if state is 'None':
         start_story()
         state = GameState()
     SCENES[state.scene](state)
