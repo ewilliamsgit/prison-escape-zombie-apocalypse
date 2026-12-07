@@ -29,10 +29,6 @@ def rooftop(state):
     save_game(state)
     print("You burst the rooftop door open, in hopes to spot a helicopter...\n\n")
 
-def emergency_exit(state):
-    state.scene = "path_b_emergency_exit"
-    save_game(state)
-    print("You sprint to the left towards the emergency exit and see a bus parked around 20 yards away.\n\n")
 
 def vents(state):
     state.scene = "path_b_vents"
@@ -69,7 +65,7 @@ def vents(state):
         print("To your left, you see an emergency exit...The coast is currently clear... at least right now.\n\n")
         print("On the right, stairs lead to the rooftop, where you hear a helicopter overhead!\n\n")
 
-        direction = input("Do you sprint towards emergency exit on the left, or go right towards the roof? (left or right): ").strip().lower()
+        direction = input("Do you sprint towards emergency exit on the 'left', or go 'right' towards the roof? (left or right): ").strip().lower()
         while direction not in ("left", "right"):
             direction = input("Invalid choice, please choose left or right: ").strip().lower()
         if direction == "left":
@@ -92,12 +88,13 @@ def rooftop(state):
     print("LOOK BEHIND YOU! Zombies come rushing out the door.\n\n")
     print("You must act fast, NOW! Time is running out...\n\n")
     print("There is only enough time for one of you to leap and make it on the rope...\n\n")
+    
 
 #Sacrifice option
-
     sacrifice=input("Who will you sacrifice? (me or George): ").strip().lower()
     while sacrifice not in ("me","george"):
         sacrifice = input("Not a valid name, please type me or george: ").strip().lower()
+
 
 #Sacrifice result
     if sacrifice == "me":
@@ -106,6 +103,7 @@ def rooftop(state):
         print("As the horde pins your arm and eats you alive, you notice George trying to pry them off..\n\n")
         print("The horde ends up taking George too. What a guy...\n\n")
         print("GAME OVER\n")
+
 
     elif sacrifice == "george":
         print("\nOW! ARE YOU PSYCHO!!?, George yelps as you push him towards the horde.\n\n")
@@ -123,6 +121,7 @@ def emergency_exit(state):
     state.scene = "path_b_emergency_exit"
     save_game(state)
 
+
 #Running to the parked bus
     print("\nYou rush to the left and truck through the emergency exit doors!! Adrenaline really is a killer...\n\n")
     print("LOOK! ABOUT 20 YARDS YONDER, I SEE A BUS!!, George jumps with joy...\n\n")
@@ -130,13 +129,46 @@ def emergency_exit(state):
     print("'THERE AREN'T ANY KEYS MAN!! WHAT DO WE DO!??, you ask as you pace around frantically...\n\n")
     print("'Looks like we're going to hotwire this bad boy', George says and smirks.\n\n")
 
+
 #Puzzle to unlock bus
     print("You pry the bus hood open and see a stickynote and 3 wires...\n\n")
     print("'This was the best thing I could find...Only someone who can solve this deserves leaving this place..\n\n")
-    print("The sticky note reads...\n\n")
-    print("First, the color of the sky.\n\n")
-    print("Next, the color of a school bus.\n\n")
-    print("Lastly, 'Where do bad guys end up?(4 letters)\n\n")
+    print("The sticky note reads [use no spaces]...\n\n")
+    print("First, the color of a stop sign.\n")
+    print("Next, the color of vanilla ice cream.\n")
+    print("Lastly, what color is the sea?\n")
+
+    wires = input("Type the order of wires with no spaces (ex. bluepurplegray): ").strip().lower()
+    tries = 1
+
+    while wires != "redwhiteblue" and tries < 3:
+        wires = input("You manage to make spark, but the bus wont start. Try again.\n ").strip().lower()
+        tries += 1 
+
+    if wires == "redwhiteblue":
+        print("\nBRRR....The engine starts and the doors unlock. 'LOOK, HOP IN' George tells you...\n\n")
+        print("\nIt's extremely chilly today...Why is the bus moving so slow?\n")
+        print("PUSH THE GAS MAN!! LET ME DRIVE..', George screams at you.\n\n")
+        print("As he bumps you off, you notice a couple zombies are gripping the steps.\n")
+        print("You spot a crowbar at the front seat and leap to pick it up")
+
+#Crowbar added to inventory & used
+        add_item(state.inventory, "Crowbar")
+        print("\nYou viciously swing the crowbar knock the zombies off the steps..\n")
+        print("On your last swing, the crowbar gets stuck and you decide to abandon it.\n")
+        remove_item(state.inventory, "Crowbar")
+        show_inventory(state.inventory)
+        print("\nGeorge pushes hard on the gas and you jerk backwards...")
+        print("'WE'RE HERE!!! This is the closest survivor camp I could find', says George\n\n")
+        print("Your new home...For who knows how long. Better than being dead right??\n\n")
+        print("THE END?...")
+
+#3 failed attempts = death
+    else:
+        print("\nThe wires fuzz and shocks your hand..\n")
+        print("The loud noise from your shriek causes a horde of zombies to rush out the emergency door.\n")
+        print("As you and George sprint towards the forest, the horde corners you...\n")
+        print("You were so close...GAME OVER\n")    
 
 
     
@@ -152,3 +184,4 @@ def sewers(state):
 
     #add main ones to story.py later and call it in main.py
     #will adjust the text spacing later (time consuming)
+
