@@ -257,7 +257,7 @@ def tunnel_daniel(state):
         print("You and George stay stationary, confused by the childish act...\n")
         print("Both of you guys try to find any source of an exit until the battery dies 15 minutes later..\n\n")
         print("Approaching you both from behind, sounds of water splashing and hands that tug you down...\n\n")
-        print("GAME OVER...Should have traded taken that map..")
+        print("GAME OVER...Should have taken that map..")
 
 
 
