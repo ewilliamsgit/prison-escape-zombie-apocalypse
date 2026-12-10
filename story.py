@@ -87,6 +87,11 @@ SCENES = {
     "path_b_rooftop": rooftop,
     "path_b_tunnel_daniel": tunnel_daniel,
 
+    # Path C scenes
+    "security_room": path_C,
+    "armory": armory,
+    "security_exit": security_exit,
+    "path_3_ending": security_exit,
 
 }
 def main():
