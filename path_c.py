@@ -1,7 +1,7 @@
 """Path C --> To go the security room and look for weapons """
 #imports
 from inventory import add_item, remove_item
-from SaveSystem import save_game
+from SaveSystem import save_game , log_event
 
 
 # ------------------------------ PATH C ------------------------------
@@ -173,11 +173,13 @@ def security_puzzle(state):
 
         # check if the code entered matches the right set of numbers
         if code == "4213":
+            log_event("CHALLENGE_ATTEMPT", "Armory Keypad - SUCCESS")
             print("\nBEEP! ACCESS GRANTED!")
             print("The armory door unlocks.")
             break
 
         else:
+            log_event("CHALLENGE_ATTEMPT", "Armory keypad - FAIL")
             print("ACCESS DENIED!")
     armory(state)
 

@@ -1,7 +1,7 @@
 
 import os
 from inventory import add_item, remove_item, show_inventory
-from SaveSystem import GameState, save_game, load_game, SAVE_FILE
+from SaveSystem import GameState, save_game, load_game, SAVE_FILE, log_event
 from path_b import path_b, vents, sewers, emergency_exit, rooftop, tunnel_daniel
 from path_c import path_c, armory, security_exit, security_puzzle
 
@@ -57,9 +57,8 @@ def laundry_room(state):
 def infirmary_path(state):
     state.scene = "infirmary"
     save_game(state)
-    print("You run into the infirmary and find bandages and vaporub.\nYou also see a big sign pointing you in the direction of the Lab! You run down the corridor but the entrance is locked with a puzzle...")
-    #Someone needs to write a puzzle here for the user to get into the lab
-    print("You made it inside the lab and find Dr.Kim! He informs you that there is only one vial left of the antidote. He hands it to you.\n") 
+    print("You run into the infirmary and find bandages and vaporub.\nYou also see a big sign pointing you in the direction of the Lab! You run down the corridor but the entrance is locked...")
+    print("You bash the lock and have made it inside the lab and find Dr.Kim! He informs you that there is only one vial left of the antidote. He hands it to you.\n") 
     add_item(state.inventory,"Antidote")
     
 def outside_path(state):
@@ -92,6 +91,7 @@ SCENES = {
 def main():    #saves the game system when checkpoint is reached or mid-way through the game
     state = load_game()   
     if state is None:
+        log_event("GAME_START" , "new game was started..")
         start_story()
         state = GameState()
     else:
@@ -104,9 +104,10 @@ def main():    #saves the game system when checkpoint is reached or mid-way thro
         print("\nGame stopped. Progress saved to last checkpoint..")
         return
 
-#Story reaches ENDING, so deletes that run and automatically restarts game
+        #Story reaches ENDING, so deletes that run and automatically restarts game
+    log_event("GAME_END", "Ending has been reached")
     if os.path.exists(SAVE_FILE):
         os.remove(SAVE_FILE)
-        
+
 if __name__ == "__main__":
     main()

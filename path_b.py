@@ -1,6 +1,6 @@
 """Path B --> Callout to escape with cellmate (George)"""
 from inventory import add_item, remove_item, show_inventory
-from SaveSystem import save_game
+from SaveSystem import save_game, log_event
 
 
 def path_b(state):
@@ -50,6 +50,7 @@ def vents(state):
         tries += 1
 
     if code == "142460":
+        log_event("SUCCESS","Vent Gate - SUCCESS")
         print("\nDing! Ding! The gate whirs open.\n\n")
         print("You continue to crawl the vents... About 5 minutes in the flashlight dies.\n\n")
         print("'WHY WOULD YOU GIVE ME A NEARLY DEAD FLASHLIGHT!!?', you say in a frustrating manner.\n\n")
@@ -70,6 +71,7 @@ def vents(state):
         elif direction == "right":
             rooftop(state)
     else:
+        log_event("CHALLENGE_ATTEMPT", "Vent Gate - Fail")
         print("The lock jams and your combination no longer takes your inputs.\n\n")
         print("'YOU IDIOT, LOOK WHAT YOU'VE DONE!!', George yells.\n\nA creature comes crawling towards you both...\n")
         print("GAME OVER. Whomp Whomp...\n")
@@ -147,6 +149,7 @@ def emergency_exit(state):
         tries += 1 
 
     if wires == "redwhiteblue":
+        log_event("CHALLENGE_ATTEMPT", "Bus wires - SUCCESS")
         print("\nBRRR....The engine starts and the doors unlock. 'LOOK, HOP IN' George tells you...\n\n")
         print("\nIt's extremely chilly today...Why is the bus moving so slow?\n")
         print("PUSH THE GAS MAN!! LET ME DRIVE..', George screams at you.\n\n")
@@ -165,6 +168,7 @@ def emergency_exit(state):
         print("THE END?...")
 
     else:
+        log_event("CHALLENGE_ATTEMPT", "Bus wires - FAIL")
         print("\nThe wires fuzz and shocks your hand..\n")
         print("The loud noise from your shriek causes a horde of zombies to rush out the emergency door.\n")
         print("As you and George sprint towards the forest, the horde corners you...\n")
