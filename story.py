@@ -6,8 +6,11 @@
 #if __name__== "__main__":
     #main()
 
+import os
 from inventory import add_item, remove_item, show_inventory
-from SaveSystem import GameState, save_game, load_game
+from SaveSystem import GameState, save_game, load_game, SAVE_FILE
+from path_b import path_b, vents, sewers, emergency_exit, rooftop, tunnel_daniel
+from path_c import path_c, armory, security_exit, security_puzzle
 
 def start_story():
     print("You've just woken up in an open jail cell...\nThe alarms are blaring and you hear scratching outside your walls...\n")
