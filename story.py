@@ -1,14 +1,6 @@
-#def main():
-    #start_story()
-    #inventory = []
-    #path_choice(inventory)
-
-#if __name__== "__main__":
-    #main()
-
 import os
 from inventory import add_item, remove_item, show_inventory
-from SaveSystem import GameState, save_game, load_game, SAVE_FILE
+from SaveSystem import GameState, save_game, load_game, SAVE_FILE, log_event
 from path_b import path_b, vents, sewers, emergency_exit, rooftop, tunnel_daniel
 from path_c import path_c, armory, security_exit, security_puzzle
 
@@ -24,9 +16,9 @@ def path_choice(state):
     if choice == "A":
         path_A(state)
     elif choice == "B":
-        print("Path B is coming soon!")
+        path_b(state)    
     else:
-        print("Path C is coming soon")
+        path_c(state)
 
 
 def path_A(state):
