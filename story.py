@@ -118,6 +118,7 @@ SCENES = {
 def main():    #saves the game system when checkpoint is reached or mid-way through the game
     state = load_game()   
     if state is None:
+        log_event("GAME_START" , "new game was started..")
         start_story()
         state = GameState()
     else:
@@ -130,9 +131,10 @@ def main():    #saves the game system when checkpoint is reached or mid-way thro
         print("\nGame stopped. Progress saved to last checkpoint..")
         return
 
-#Story reaches ENDING, so deletes that run and automatically restarts game
+        #Story reaches ENDING, so deletes that run and automatically restarts game
+    log_event("GAME_END", "Ending has been reached")
     if os.path.exists(SAVE_FILE):
         os.remove(SAVE_FILE)
-        
+
 if __name__ == "__main__":
     main()
