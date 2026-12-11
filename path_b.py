@@ -187,7 +187,7 @@ def sewers(state):
 
     print("'I've been down here for 3 weeks now...I've managed to make a full-fledged map but its dark down here..'\n\n")
     print("'I'll give you this map, but I'll need that light you got there, I'll even help you out..'\n\n")
-
+    tunnel_daniel(state)
 #Choice: Will you trade or keep the flashlight?
 
 def tunnel_daniel(state):
@@ -211,7 +211,7 @@ def tunnel_daniel(state):
 
         print("\n'Stay right behind me, I move pretty quick', Officer Daniel warns you\n")
         print("'In a couple meters, we turn left and then we'll have a couple more turns...the Officer continues'\n\n")
-        tunnel_daniel(state)
+        
 
         print("\nAs you go deeper into the tunnels, Officer Daniel keeps coughing and taking breaks...\n")
         print("You and George glance at eachother and whisper, 'Something is wrong with this guy...'\n")

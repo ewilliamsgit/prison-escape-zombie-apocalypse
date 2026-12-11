@@ -1,13 +1,7 @@
-#def main():
-    #start_story()
-    #inventory = []
-    #path_choice(inventory)
 
-#if __name__== "__main__":
-    #main()
-
+import os
 from inventory import add_item, remove_item, show_inventory
-from SaveSystem import GameState, save_game, load_game
+from SaveSystem import GameState, save_game, load_game, SAVE_FILE
 from path_b import path_b, vents, sewers, emergency_exit, rooftop, tunnel_daniel
 from path_c import path_c, armory, security_exit, security_puzzle
 
@@ -95,12 +89,24 @@ SCENES = {
     "path_3_ending": security_exit,
 
 }
-def main():
-    state = load_game()   # state = load_game() is currently on 'None' for testing paths (turned off temporarily for testing.)
-    if state is 'None':
+def main():    #saves the game system when checkpoint is reached or mid-way through the game
+    state = load_game()   
+    if state is None:
         start_story()
         state = GameState()
-    SCENES[state.scene](state)
+    else:
+        print("Resuming saved game...\n")
 
+    try:
+        SCENES[state.scene](state)
+
+    except(KeyboardInterrupt, EOFError):
+        print("\nGame stopped. Progress saved to last checkpoint..")
+        return
+
+#Story reaches ENDING, so deletes that run and automatically restarts game
+    if os.path.exists(SAVE_FILE):
+        os.remove(SAVE_FILE)
+        
 if __name__ == "__main__":
     main()
