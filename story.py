@@ -9,6 +9,7 @@
 from inventory import add_item, remove_item, show_inventory
 from SaveSystem import GameState, save_game, load_game
 from path_b import path_b, vents, sewers, emergency_exit, rooftop, tunnel_daniel
+from path_c import path_c, armory, security_exit, security_puzzle
 
 def start_story():
     print("You've just woken up in an open jail cell...\nThe alarms are blaring and you hear scratching outside your walls...\n")
@@ -24,7 +25,7 @@ def path_choice(state):
     elif choice == "B":
         path_b(state)    
     else:
-        print("Path C is coming soon")
+        path_c(state)
 
 
 def path_A(state):
@@ -88,7 +89,7 @@ SCENES = {
     "path_b_tunnel_daniel": tunnel_daniel,
 
     # Path C scenes
-    "security_room": path_C,
+    "security_room": path_c,
     "armory": armory,
     "security_exit": security_exit,
     "path_3_ending": security_exit,

@@ -2,12 +2,12 @@
 #imports
 from inventory import add_item, remove_item
 from SaveSystem import save_game
-from PathC import path_C, security_exit, armory
+
 
 # ------------------------------ PATH C ------------------------------
 
 
-def path_C(state):
+def path_c(state):
     """
     Handles the beginning of Path C, where the player travels towards the security room and encounters a prison guard.
 
