@@ -12,8 +12,7 @@ from dataclasses import dataclass, field, asdict
 
 # File where game progress will be stored
 SAVE_FILE = "savegame.json" 
-LOG_FILE = "audit_log.txt"    #specific file (part of 'Cyber-Pack' where security events are logged)
-
+LOG_FILE = "audit_log.txt"  #specific file (part of 'Cyber-Pack' where security events are logged)
 # Ver number of save file
 SAVE_VERSION = 1 
 
@@ -44,8 +43,7 @@ class GameState:
     # Tracks whether Guard NPC from part C is alive
     guard_alive: bool = True
 
-
-# ------------------------------ CYBER PACK --------------------------------
+# ---------------------------- CYBER PACK --------------------------------
 def log_event(event, details=""):
     timestamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     with open(LOG_FILE, "a") as f: 
@@ -54,7 +52,6 @@ def log_event(event, details=""):
 def make_hash(state_dict):
     text = json.dumps(state_dict, sort_keys = True)
     return hashlib.sha256(text.encode()).hexdigest()
-
 # ------------------------------ SAVE / LOAD ------------------------------
 
 def save_game(state: GameState, path: str = SAVE_FILE) -> None:
@@ -80,7 +77,8 @@ def save_game(state: GameState, path: str = SAVE_FILE) -> None:
 
     # replace the old save file with the temp file. This is an atomic operation on the same filesystem
     os.replace(tmp_path, path)  # atomic swap
-    log_event("SAVE_ATTEMPT" , "SUCCESS -Scene=" + state.scene)
+    log_event("SAVE_ATTEMPT", "SUCCESS -Scene=" + state.scene)
+
 
 def load_game(path: str = SAVE_FILE):
     """
@@ -102,12 +100,13 @@ def load_game(path: str = SAVE_FILE):
             # Read the Json data and convert it into a Python
             data = json.load(f)
 
-        if make_hash(data["state"]) != data.get("hash"):
-            print("Save file has been tampered with! Loading new game..")
-            log_event("LOAD_ATTEMPT", "FAIL - save tampered with")
-            return None
+            if make_hash(data["state"]) != data.get("hash"):
+                print("Save file has been tampered with! Loading new game..")
+                log_event("LOAD_ATTEMPT", "FAIL - save tampered with")
+                return None
 
-        
+
+
         # Get the names of all fields defined in the GameState dataclass
         # Allows program to ignore unknown fields in save file (correct me if im wrong)
         # Only keep keys GameState knows about, so old/new saves don't crash. # You should replace my comment in line 92 with this
@@ -312,10 +311,10 @@ def main() -> None:
         print()  # tidy newline after Ctrl+C / Ctrl+D # Again id move this above your code for proper python doc format -Alejandro
     finally:
         # Final save on the way out, covering anything since the last autosave.
-            save_game(state)
-        
-            # Informs player that the game has been saved
-            print("Game saved. Goodbye!")
+        save_game(state)
+
+        # Informs player that the game has been saved
+        print("Game saved. Goodbye!")
 
 # Cehcks if this file is being execuded directly, rather tha being importated as a module into another file
 if __name__ == "__main__":

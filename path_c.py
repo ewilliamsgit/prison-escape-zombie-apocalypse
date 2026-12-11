@@ -1,7 +1,7 @@
 """Path C --> To go the security room and look for weapons """
 #imports
 from inventory import add_item, remove_item
-from SaveSystem import save_game , log_event
+from SaveSystem import save_game, log_event
 
 
 # ------------------------------ PATH C ------------------------------

@@ -50,11 +50,10 @@ def laundry_room(state):
     while laundry_room_choice not in ("laundry room", "outside"):
         laundry_room_choice=input("Please enter either laundry room or outside: ").strip().lower()  
     if laundry_room_choice == "laundry room":
-        remove_item(state.inventory, "Timer")
         print("As you place the timer down, Sarah accidentally hits a washer and it makes a loud buzzing noise.\nThe horde storms the room and eats Sarah alive!")
-        infirmary_path(state)
     else:
         outside_path(state)
+
 def infirmary_path(state):
     state.scene = "infirmary"
     save_game(state)
@@ -63,22 +62,28 @@ def infirmary_path(state):
     add_item(state.inventory, "VapoRub")
     print("The keypad asks for the supply cound in the order of the number of masks, gloves, and bandages...")
     print("A supply sheet shows a count of the following items \nBandages:9\nGloves:15\nMasks:190")
+
     
     code = input("Enter the code: ").strip()
     while code != "190159":
+        log_event("CHALLENGE_ATTEMPT", "Lab Keypad - FAIL")
         code = input("Combination failed! Please check your code again: ").strip()
+        
+    log_event("CHALLENGE_ATTEMPT", "Lab Keypad - SUCCESS")
     print("The code worked! You solved the puzzle!")
     print("You made it inside the lab and find Dr.Kim! He informs you that there is only one vial left of the antidote. He hands it to you.\n") 
     add_item(state.inventory,"Antidote")
     print("Dr.Kim congratulates you on making it to the lab!")
     print("Ending: First Dose")
     print("THE END")
+
     
 def outside_path(state):
-    if "Timer" in state.inventory:
-        remove_item(state.inventory, "Timer")
     state.scene = "outside"
     save_game(state)
+    if "Timer" in state.inventory:
+        remove_item(state.inventory, "Timer")
+    
 
 
     print("You place the timer outside and you quickly hide under a flipped over laundry basket\nYou hear zombies scurry past you for a while, but finally, the coast seems to be clear.")
@@ -115,24 +120,22 @@ SCENES = {
     "path_3_ending": security_exit,
 
 }
-def main():    #saves the game system when checkpoint is reached or mid-way through the game
-    state = load_game()   
+def main():
+    state = load_game()  
     if state is None:
         log_event("GAME_START" , "new game was started..")
         start_story()
         state = GameState()
     else:
-        print("Resuming saved game...\n")
+        print("\nResuming saved game..")
 
     try:
         SCENES[state.scene](state)
-
     except(KeyboardInterrupt, EOFError):
-        print("\nGame stopped. Progress saved to last checkpoint..")
+        print("\nGame paused. Progress saved to last checkpoint..")
         return
-
-        #Story reaches ENDING, so deletes that run and automatically restarts game
-    log_event("GAME_END", "Ending has been reached")
+   
+    log_event("GAME_END", "Ending has been reached..")
     if os.path.exists(SAVE_FILE):
         os.remove(SAVE_FILE)
 

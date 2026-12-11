@@ -50,7 +50,7 @@ def vents(state):
         tries += 1
 
     if code == "142460":
-        log_event("SUCCESS","Vent Gate - SUCCESS")
+        log_event("CHALLENGE_ATTEMPT", "Vent Gate - SUCCESS")
         print("\nDing! Ding! The gate whirs open.\n\n")
         print("You continue to crawl the vents... About 5 minutes in the flashlight dies.\n\n")
         print("'WHY WOULD YOU GIVE ME A NEARLY DEAD FLASHLIGHT!!?', you say in a frustrating manner.\n\n")
