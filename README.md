@@ -4,8 +4,11 @@ Welcome to the text-based adventure game coded in Python! You wake up in an open
 CONTRIBUTING MEMBERS
 
 Johan Jefferson: Role 1 (Core Engine + Integration)
+
 Dhelcy Mensah: Role 1 (Core Engine + Integration)
+
 Eric Williams: Role 2 (Story + Gameplay Systems)
+
 Alejandro Herrera Role 3: (Challenges + Cybersecurity)
 
 
@@ -76,25 +79,25 @@ NPC LIST
 
 INVENTORY ITEMS
 
-1) Timer - 
-2) Antidote -
-3) Bandages -
-4) VapoRub -
-5) Flashlight -
-6) Map -
-7) Crowbar -
-8) Security Keycard -
-9) Security Baton -
-10) Med Kit -
+1) Timer - Used to set off alarm and distract zombies (clears laboratory pathway)
+2) Antidote - The goal of path A. The cure to zombie bites
+3) Bandages - Used as a clue count in the keypad code puzzle
+4) VapoRub - Collected medical supply tool picked up before arriving to the lab
+5) Flashlight - Light dark areas primarily in Path B (vents & sewers)
+6) Map - Guides you out of the sewers 
+7) Crowbar - Weapon used to knock zombies hanging on bus ledge (moving vehicle)
+8) Security Keycard - Provides access to security room (weapons & supplies)
+9) Security Baton - Weapon used to fight zombie in Path C
+10) Med Kit - Can keep it for yourself or heal Miller's injury
 
 
 CHALLENGES 
 
-1) Lab Key (Infirmary scene; A) -
-2) Vent Gate code (Path B) -
-3) Bus Hotwire (Emergency Exit; B) -
-4) Armory Keypad (Security Room; C) -
-5) Physical Encounter with Zombie (Armory; C) -
+1) Lab Key (Infirmary scene; A) -Enter the supply count in order (Masks, gloves, bandages) from the supply sheet
+2) Vent Gate code (Path B) - Enter the six digit code based on clues from the sticky note (three fails = zombies rush you)
+3) Bus Hotwire (Emergency Exit; B) - Entire wire colors in order based on riddle (three failures = game over, zombies chase you)
+4) Armory Keypad (Security Room; C) - Solve a four digit code based on counting surroundings (guards, exit, cameras, doors)
+5) Physical Encounter with Zombie (Armory; C) - Fight the zombie with your baton or run towards exit
 
    
 CYBERSECURITY PACK DISPLAY (Audit Log)
