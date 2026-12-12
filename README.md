@@ -18,7 +18,7 @@ Welcome to our text-based adventure game coded in Python! You wake up in an open
 2. Download the repository as a ZIP file and choose "Extract All" into a folder.
 3. Open a terminal in the project folder (VS Code, etc.) and run:
    ```
-   python main.py
+   python main.py or story.py
    ```
 
 ### Saving Mechanics
