@@ -1,4 +1,18 @@
-# Prison Escape: Zombie Apocalypse Game
+#
+## My Contributions
+
+This was a 4-person team project for CYSE 130 at George Mason University. My work included:
+
+- **Debugging story paths:** fixed broken imports so Path C loaded, fixed the sewers route
+  that ended the game early, and fixed an infinite recursion bug in the trade/deny choice
+- **Checkpoint save/resume:** the game resumes from the last checkpoint if closed midway,
+  and resets after reaching an ending
+- **Cybersecurity Pack integration:** added audit logging (timestamped events for game
+  start/end, saves, loads, and puzzle attempts) and SHA-256 save-file tamper detection
+- **Version control:** resolved merge conflicts, restored files lost during a merge, and
+  managed changes through GitHub pull requests
+  
+Prison Escape: Zombie Apocalypse Game
 **CYSE 130 Final Project**
 
 Welcome to our text-based adventure game coded in Python! You wake up in an open jail cell during a zombie apocalypse and must find your way out alive... hopefully. Your choices decide who lives, who you meet, which items you carry, and how you escape.
