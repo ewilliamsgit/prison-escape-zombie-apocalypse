@@ -1,5 +1,5 @@
 #
-## My Contributions
+## Eric Williams: My Contributions
 
 This was a 4-person team project for CYSE 130 at George Mason University. My work included:
 
